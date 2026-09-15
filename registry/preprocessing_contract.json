@@ -1,0 +1,67 @@
+{
+  "augmentation": {
+    "base_seed": 42,
+    "operations": [
+      "RandomFlip(horizontal)",
+      "RandomRotation(0.08)",
+      "RandomZoom(±0.10)",
+      "RandomTranslation(0.05, 0.05)",
+      "RandomContrast(0.10)"
+    ],
+    "scope": "training only",
+    "test_enabled": false,
+    "validation_enabled": false
+  },
+  "common_loader": {
+    "antialias": true,
+    "application_preprocessing": "none",
+    "color_mode": "RGB",
+    "decoded_channels": 3,
+    "normalization": "none",
+    "output_dtype": "float32",
+    "output_range": "0–255",
+    "resize": [
+      224,
+      224
+    ],
+    "resize_method": "bilinear"
+  },
+  "created_at_utc": "2026-09-15T01:11:25.442301+00:00",
+  "model_contracts": {
+    "Custom_CNN": {
+      "common_loader_input": "raw float32 RGB 0–255",
+      "effective_model_range": "0–1",
+      "model_preprocessing": "Rescaling(1/255)",
+      "preprocessing_count": 1
+    },
+    "EfficientNetB0": {
+      "common_loader_input": "raw float32 RGB 0–255",
+      "effective_model_range": "handled inside model",
+      "external_preprocessing": "none",
+      "model_preprocessing": "built-in EfficientNet rescaling",
+      "preprocessing_count": 1
+    },
+    "MobileNetV2": {
+      "common_loader_input": "raw float32 RGB 0–255",
+      "effective_model_range": "-1–1",
+      "model_preprocessing": "tf.keras.applications.mobilenet_v2.preprocess_input",
+      "preprocessing_count": 1
+    },
+    "ResNet50": {
+      "common_loader_input": "raw float32 RGB 0–255",
+      "effective_processing": "RGB-to-BGR conversion and ImageNet mean subtraction",
+      "model_preprocessing": "tf.keras.applications.resnet50.preprocess_input",
+      "preprocessing_count": 1
+    }
+  },
+  "prohibited_patterns": [
+    "Global Rescaling(1/255) before MobileNetV2 preprocess_input",
+    "Global Rescaling(1/255) before ResNet50 preprocess_input",
+    "Global Rescaling(1/255) before EfficientNetB0 built-in rescaling",
+    "Augmentation on validation images",
+    "Augmentation on test images",
+    "Shuffled validation or test evaluation"
+  ],
+  "project": "Level 5 Plant Disease Classification Reconstruction",
+  "stage": "Part 14 — Stage 3"
+}

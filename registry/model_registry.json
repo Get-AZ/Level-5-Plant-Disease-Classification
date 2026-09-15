@@ -1,0 +1,24 @@
+{
+  "architecture": "MobileNetV2",
+  "class_mapping_path": "registry/class_mapping.json",
+  "external_input_dtype": "float32",
+  "external_input_range": "0–255",
+  "feature_extractor": "frozen",
+  "input_shape": [
+    224,
+    224,
+    3
+  ],
+  "internal_preprocessing": "Rescaling(1/127.5, offset=-1)",
+  "model_path": "registry/level5_final_evaluated_model.keras",
+  "model_sha256": "782c887ce03ab33930e5fe8046586a482e7dc83f7d668ca3af98db3a2f9dcb3f",
+  "output_classes": 10,
+  "preprocessing_contract_path": "registry/preprocessing_contract.json",
+  "production_ready": false,
+  "project": "Level 5 Plant Disease Classification",
+  "real_field_validated": false,
+  "registry_version": "1.0",
+  "release_status": "Evaluated educational proof of concept",
+  "treatment_recommendation": false,
+  "weights": "ImageNet"
+}

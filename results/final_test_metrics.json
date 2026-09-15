@@ -1,0 +1,33 @@
+{
+  "limitations": [
+    "Only 50 locked test images were available.",
+    "Each class had approximately five test images.",
+    "Real-field performance was not evaluated.",
+    "The application provides no treatment recommendation."
+  ],
+  "metrics": {
+    "accuracy": 0.68,
+    "accuracy_wilson_95_ci": {
+      "lower": 0.5418944286372394,
+      "upper": 0.792419559060006
+    },
+    "correct_predictions": 34,
+    "cross_entropy": 1.0801221115155095,
+    "incorrect_predictions": 16,
+    "macro_f1": 0.6516949716949717,
+    "macro_precision": 0.7127380952380952,
+    "macro_recall": 0.6799999999999999,
+    "predicted_class_count": 10,
+    "top_2_accuracy": 0.82,
+    "top_3_accuracy": 0.86,
+    "weighted_f1": 0.6516949716949718,
+    "weighted_precision": 0.7127380952380952,
+    "weighted_recall": 0.68
+  },
+  "project": "Level 5 Plant Disease Classification",
+  "release_type": "Educational proof of concept",
+  "selected_model": "MobileNetV2 frozen ImageNet feature extractor",
+  "selection_partition": "validation",
+  "test_images": 50,
+  "test_used_for_selection": false
+}

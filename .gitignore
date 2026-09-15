@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+*.log
+*.tmp
+*.swp
+.venv/
+venv/
+data/
+datasets/
+private/
+audit/
+*.ipynb_checkpoints/
