@@ -1,3 +1,5 @@
+![Level 5 Plant Disease Classification](./Level%205.png?raw=true)
+
 # Level 5 — Plant Disease Classification
 
 A reproducible educational computer-vision project for classifying
