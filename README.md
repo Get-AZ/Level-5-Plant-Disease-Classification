@@ -5,6 +5,36 @@
 A reproducible educational computer-vision project for classifying
 tomato-leaf images into ten classes using MobileNetV2 transfer learning.
 
+## System Architecture
+
+```mermaid
+flowchart TD
+  N1["Tomato leaf images"]
+  N2["Deterministic partitions"]
+  N3["Training and validation"]
+  N4["Compare CNN and MobileNetV2 candidates"]
+  N5["Frozen MobileNetV2"]
+  N6["Locked test"]
+  N7["Final evaluation"]
+  N8["Streamlit image upload"]
+  N9["RGB resize to 224 by 224"]
+  N10["Saved classifier"]
+  N11["Ten-class scores"]
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+  N4 --> N5
+  N2 --> N6
+  N6 --> N7
+  N5 --> N7
+  N8 --> N9
+  N9 --> N10
+  N10 --> N11
+  N5 --> N10
+```
+
+The saved model handles MobileNetV2 input scaling internally. The test partition is used for the final locked evaluation.
+
 ## Project outcome
 
 The reconstruction corrected a preprocessing defect in the original
