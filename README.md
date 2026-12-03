@@ -7,22 +7,7 @@ tomato-leaf images into ten classes using MobileNetV2 transfer learning.
 
 ## System Architecture
 
-```mermaid
-flowchart TD
-  N1["`**Partition the tomato leaf images**
-The PlantVillage dataset is split into training, validation, and locked test partitions.`"]
-  N2["`**Compare and freeze the image classifier**
-Development results guide the comparison of CNN and MobileNetV2 candidates, and the selected MobileNetV2 model is frozen.`"]
-  N3["`**Evaluate the frozen model**
-The locked test images supply the final ten-class evaluation results.`"]
-  N4["`**Upload a tomato leaf image in Streamlit**
-The application converts the image to RGB and resizes it to 224 by 224 pixels.`"]
-  N5["`**Score the image with the saved classifier**
-MobileNetV2 applies input scaling internally and returns scores for ten tomato leaf classes.`"]
-  N1 --> N2
-  N2 --> N3
-  N4 --> N5
-```
+![Level 5 Plant Disease Classification system architecture](docs/readme-system-architecture.svg)
 
 Development data supports candidate comparison. The locked test measures the selected classifier after development. For inference, the application converts and resizes the uploaded image, and the saved MobileNetV2 model applies its own input scaling.
 
